@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Naslov stranice</title>
+    <link rel="stylesheet" type="text/css" href="boje.css">
+<style>
+/* .o-meni {
+  position: relative;
+  text-align: center;
+  color: white;
+} */
+
+.tekst {
+  padding: 1vh;
+  text-align: left;
+  max-width: 40vw;
+  font-size: 2vh;
+  padding-left: 2.5vw;
+}
+#um {
+  overflow: hidden;
+  width: 40vw;
+  font-size: 2.3vh;
+}
+
+.um {
+  left: 0;
+  transition: left 2s;
+}
+body{
+    background-color: black;
+}
+#didas{
+    height: 17vh;
+    animation: reklama 2.5s ease-in-out infinite;
+}
+@keyframes reklama {
+    50%{
+        transform: scale(0.9,1);
+    }
+}
+ul{
+    max-width: 75vh;
+}
+    </style>
+</head>
+<body>
+    
+    <script>
+        // setTimeout(prikazi,0);
+        
+        var umotvorine = [" Ludost ljudi kvari njihov put, i srce se njihovo na Gospoda ljuti.",
+        "Ni jeadn covek nije slobodan, ako sebi nije gospodar.",
+        "Tebi nije potrebna pomoć koja dolazi spolja, ni mir koji bi ti mogli pružiti drugi. Moraš se sam uspraviti, i ne mogu te pridržavati drugi.",
+        "Kakvo spokojstvo duha poseduje čovek koji se ne brine za ono što drugi kaže, radi ili misli, nego samo za ono što on sam radi, da bi njegovo delo bilo pravično i bogougodno.",
+        "Čovek osvaja svet osvajajući sebe."];
+        var index = 0;
+
+        function prikazi() {
+            var el = document.getElementById("um");
+            el.innerHTML = umotvorine[index];
+            index+=1;
+            if(index>4)
+                index=0
+        }
+
+        //setInterval(prikazi, 10000); // Poziva funkciju svakih 10 sekundi
+    window.onload = function() {
+        console.log("umo")
+        prikazi();
+        setInterval(prikazi, 10000);
+    console.log("teskt")
+    var titleText = "O meni";
+    var name = "Ime: Ljubisa Milovanovic";
+    var index = "Index: Nove racunarske tehnologije 40/22";
+    var religion = "Veroispovest: pravoslavna";
+    var languages = "Programski jezici: python, javascript, c++";
+
+    var titleElement = document.getElementById('title');
+    var nameElement = document.getElementById('name');
+    var indexElement = document.getElementById('index');
+    var religionElement = document.getElementById('religion');
+    var languagesElement = document.getElementById('languages');
+
+    function typeText(element, text, delay) {
+        var i = 0;
+        var typing = setInterval(function() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typing);
+            }
+        }, delay);
+    }
+    
+    typeText(titleElement, titleText, 100);
+    typeText(nameElement, name, 100);
+    typeText(indexElement, index, 100);
+    typeText(religionElement, religion, 100);
+    typeText(languagesElement, languages, 100);
+}
+    </script>
+
+    <header id="header">
+        <nav class="topnav" style="overflow: hidden;">
+            <a href="index.html" class ="trnt" style="width: 2.7vw;"><img src="../home.png" alt="pocetna" style="height: 2.2vh;"></a>
+            <a href="igra.html">Igra</a>
+            <a href="galerija.html">Galerija</a>
+            <a href="hrana.html">Hrana</a>
+        </nav>
+    </header>
+    <main style="margin-top: 15vh;margin-left: 10vw;margin-right: 15vw;margin-bottom: 5vh;">
+        <div>
+            <a href="https://www.adidas.com/us">
+                <img src="../didas2.png" alt="adidas logo" id="didas" >
+            </a>    
+        </div>
+        <div style="display: flex;justify-content: space-between;margin-top: 5vh;margin-left: 5vw;">
+            <div id="leva" style="flex: 2;">
+                <div style="display: flex;"> 
+                    <div>
+                        <img src="../ja.png" alt="ja" style="height: 28vh;border-radius: 2vh;">
+                    </div>
+                    <div class="tekst">
+                        <h1 id="title"></h1>
+                        <p id="name"></p>
+                        <p id="index"></p>
+                        <p id="religion"></p>
+                        <p id="languages"></p>
+                    </div>
+                </div> 
+                <div style="margin-top: 3vh;">
+                    <div style="font-size: 2vh;">
+                        <h1>Kombinacija 1</h1>
+                        <ul>
+                            <li><a href="galerija.html" style="color: red; text-decoration: none;">link</a> ka galeriji slika (kreirati galeriju sa Vašim efektom odabiranja i pregleda slika).</li>
+                            <li><a href="hrana.html" style="color: red; text-decoration: none;">link</a> ka stranici koja sadrži formu za naručivanje hrane, svako ulazno polje se validira.</li>
+                            <li><a href="igra.html" style="color: red; text-decoration: none;">link</a> ka igri "Klikni za 10 sekundi na 16 brojeva u rastućem redosledu" ,brojevi su raspoređeni slučajno kao matrica 4x4.</li>
+                        </ul>
+                    </div>
+        
+                    <article id="um" style="margin-top: 5vh;">
+                            <!-- Ovde će se ispisivati umotvorine -->
+                    </article>
+                </div>
+            </div>
+            <div id="desna">
+                <div>
+                    <a href="https://www.adidas.com/us">
+                        <img src="../adidas11.png" alt="patike" style="height: 60vh;" class="reklama">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer style="background-color: #242526; color: #e4e6eb; text-align: center; padding: 1vh;width: 100%;opacity: 0.9;margin-bottom: 0;font-size: 2vh;">
+        <p>&copy; 2024 Ljubisa Milovanovic. Sva prava zadržana.</p>
+        <h3>Kontakt informacije:</h3>
+        <p>Email: ljubisanrt4022@gs.viser.edu.rs</p>
+        <p>Telefon: +381 11 1234567</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="boje.css">
+    <style>
+    input{
+            height: 75px;
+            width: 75px;
+            color: grey;
+            border-radius:15px;
+            font-size: 30px;
+            margin-top: 15px;
+            margin-left: 8px;
+    }
+    #kontejner{
+        display: flex;
+        justify-content: center;
+        margin-left: 100px;
+        margin-right: 150px;
+        margin-top: 50px;
+        gap: 100px;
+    }
+    #time{
+        position: relative;
+        top:25px;
+        height: 100px;
+        width: 250px;
+        border: 3px solid black;
+        background-color: #333333;
+        color: orangered;
+        font-size: 75px;
+    }
+    #tajmer{
+        position: relative;
+        top: -65px;
+        left: 15px;
+    }
+    body{
+        margin-top: 200px;
+    }
+    #pravila p {
+        max-width: 400px;
+        word-wrap: break-word;
+    }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="topnav" style="overflow: hidden;">
+            <a href="index.html"  style="width: 2.7vw;"><img src="../home.png" alt="pocetna" style="height: 2.2vh;"></a>
+            <a href="igra.html" class ="trnt">Igra</a>
+            <a href="galerija.html">Galerija</a>
+            <a href="hrana.html">Hrana</a>
+        </nav>
+    </header>
+    <div id="kontejner" >
+        <div id="pravila">
+            <h1 id="title"></h1>
+            <p id="rule1"></p>
+            <p id="rule2"></p>
+            <p id="rule3"></p>
+        </div>
+        <div id="brojevi">
+            <div>
+                <input type="button" value="1" id="1" onclick="proveri(this)">
+                <input type="button" value="2" id="2" onclick="proveri(this)">
+                <input type="button" value="3" id="3" onclick="proveri(this)">
+                <input type="button" value="4" id="4" onclick="proveri(this)">
+            </div>
+            <div>
+                <input type="button" value="5" id="5" onclick="proveri(this)">
+                <input type="button" value="6" id="6" onclick="proveri(this)">
+                <input type="button" value="7" id="7" onclick="proveri(this)">
+                <input type="button" value="8" id="8" onclick="proveri(this)">
+            </div>
+            <div>
+                <input type="button" value="9" id="9" onclick="proveri(this)">
+                <input type="button" value="10" id="10" onclick="proveri(this)">
+                <input type="button" value="11" id="11" onclick="proveri(this)">
+                <input type="button" value="12" id="12" onclick="proveri(this)">
+            </div>
+            <div>
+                <input type="button" value="13" id="13" onclick="proveri(this)">
+                <input type="button" value="14" id="14" onclick="proveri(this)">
+                <input type="button" value="15" id="15" onclick="proveri(this)">
+                <input type="button" value="16" id="16" onclick="proveri(this)">
+            </div>
+        </div>
+        <div id="time">
+            <p id="tajmer"></p>
+        </div>
+        <div id="rezultati" style="position: absolute;left: 1100px;top: 350px;">
+
+        </div>
+    </div>
+<script>
+    window.onload = function(){
+    var titleText = "Pravila igre:";
+    var rule1 = "Igra ce poceti kada pritisnete taster sa brojem 1.";
+    var rule2 = "Pritisnite svih 16 tastera pre neko sto istekne 10 sekunda.";
+    var rule3 = "Tasteri moraju biti pritisnuti po rastucem redosledu. Srecno!";
+
+    var symbols = "!@#$%^&*()_+{}:\"<>?~`-=[];',./";
+    var titleElement = document.getElementById('title');
+    var rule1Element = document.getElementById('rule1');
+    var rule2Element = document.getElementById('rule2');
+    var rule3Element = document.getElementById('rule3');
+
+    function fillWithSymbols(element, length) {
+        for (var i = 0; i < length; i++) {
+            element.textContent += symbols.charAt(Math.floor(Math.random() * symbols.length));
+        }
+    }
+
+    function revealText(element, text) {
+        var i = 0;
+        var reveal = setInterval(function() {
+            if (i < text.length) {
+                element.textContent = element.textContent.substring(0, i) + text.charAt(i) + element.textContent.substring(i + 1);
+                i++;
+            } else {
+                clearInterval(reveal);
+            }
+        }, 100);
+    }
+
+    fillWithSymbols(titleElement, titleText.length);
+    fillWithSymbols(rule1Element, rule1.length);
+    fillWithSymbols(rule2Element, rule2.length);
+    fillWithSymbols(rule3Element, rule3.length);
+
+    setTimeout(function() {
+        revealText(titleElement, titleText);
+        revealText(rule1Element, rule1);
+        revealText(rule2Element, rule2);
+        revealText(rule3Element, rule3);
+    }, 700);
+
+    animateText(titleElement, titleText, 100);
+    animateText(rule1Element, rule1, 100);
+    animateText(rule2Element, rule2, 100);
+    animateText(rule3Element, rule3, 100);
+    }
+
+        var sekunde =0
+        var preostaloVreme = 10000;
+        var broj=1
+        var mix = false
+        var tajmer;
+        var tajmerId;
+        var tajmerPokrenut = false;
+        function proveri(el){
+            var pokusaj = el.value
+            console.log(pokusaj,broj)
+            if(pokusaj == broj){
+                console.log("pogodjen")
+                el.style.backgroundColor = "greenyellow"
+                el.style.color = "black" //mzd moze i rgb al ond nema ""
+                broj++
+                if (broj == 2 && !mix) {
+                    mix = true
+                    if (!tajmerPokrenut) { 
+                        tajmer = setInterval(pobeda,1000)
+                        preostaloVreme = 10000;
+                        azurirajTajmer();
+                        tajmerId = setInterval(azurirajTajmer, 10);
+                        tajmerPokrenut = true;
+                    }
+                }
+            }      
+        }
+        setTimeout(podeli,10)
+
+        function handleVisibilityChange() {
+            if (document.hidden) {
+                // pauzira kad si van taba
+                clearInterval(tajmerId);
+                clearInterval(tajmer);
+            } else {
+                if(mix){
+                    // nastavlja kad se vratis
+                    tajmer = setInterval(pobeda, 1000);
+                    tajmerId = setInterval(azurirajTajmer, 10);
+                }
+            }
+        }
+
+        document.addEventListener("visibilitychange", handleVisibilityChange, false);
+
+
+        function azurirajTajmer() {
+        var sekunde = Math.floor(preostaloVreme / 1000);
+        var milisekunde = preostaloVreme % 1000;
+        document.getElementById('tajmer').innerHTML = sekunde + "." + milisekunde;
+        if (preostaloVreme > 0) {
+            preostaloVreme -= 10;
+        } else {
+            clearInterval(tajmerId);
+        }
+        }
+
+        function podeli(){
+            var dugmad = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"]
+            var bili = [0]
+            var t = 0
+            for(var i =0;i<16;i++){
+                var tr = document.getElementById(dugmad[i])
+                while(true){
+                    t = Math.floor(Math.random() * 16) + 1;
+                    if(!(bili.includes(t)))
+                        break;
+                }
+                tr.value = t
+                bili.push(t)
+            }
+        }
+        function resetuj(){
+            tajmerPokrenut = false;
+            sekunde=0
+            preostaloVreme=10000
+            broj = 1;
+            mix = false;
+            for (var i = 1; i <= 16; i++) {
+                var dugme = document.getElementById(i.toString());
+                dugme.style.backgroundColor = "";
+                dugme.style.color = "grey";
+            }
+            podeli();
+        }
+
+        function pobeda(){
+            sekunde++;
+            if (broj > 16) {
+                alert("Pobeda! Zavrsili ste za " + sekunde +" sekundi");
+                clearInterval(tajmerId);
+                clearInterval(tajmer);
+                var korisnickoIme = prompt("Unesite svoje ime:");
+                if(korisnickoIme==null)
+                    korisnickoIme='NN'
+                saveScore(korisnickoIme);
+                resetuj();
+                
+            } else if(sekunde>=10){
+                alert("Izgubili ste.Vise srece drugi put!");
+                clearInterval(tajmerId);
+                clearInterval(tajmer);
+                resetuj();
+            }
+            
+        }
+        
+          
+        function saveScore(korisnickoIme) {
+        if (broj > 16) {
+        var nScore = broj;
+        var nVreme = preostaloVreme;
+        console.log("Čuvanje rezultata - Score:", nScore, "Vreme:", nVreme);
+
+        // Čuvanje rezultata
+        var previousScores = JSON.parse(localStorage.getItem("scores"));
+        if (!Array.isArray(previousScores)) {
+            previousScores = [];
+        }
+
+
+        previousScores.push({ korisnik: korisnickoIme, score: nScore, time: nVreme });
+
+        // Sortiranje rezultata prema vremenu (najviše vreme prvo)
+        previousScores.sort((a, b) => parseFloat(b.time) - parseFloat(a.time));
+
+        // Ograničavanje na top 10 rezultata
+        previousScores = previousScores.slice(0, 10);
+
+        // Čuvanje sortiranih i ograničenih rezultata
+        localStorage.setItem("scores", JSON.stringify(previousScores));
+        
+        showScores();
+
+        // Ispisivanje rezultata u konzoli
+        console.log("Rezultati u localStorage:", localStorage.getItem("scores"));
+    }
+}
+
+function showScores() {
+    const previousScores = JSON.parse(localStorage.getItem("scores")) || [];
+
+    const resultsContainer = document.getElementById("rezultati");
+
+    // Ispisivanje rezultata u konzoli
+    console.log("Rezultati iz localStorage:", previousScores);
+    // Brisanje prethodnih rezultata
+    resultsContainer.innerHTML = "";
+
+    // Prikazivanje novih rezultata
+    if (previousScores.length > 0) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Top 10 rezultata:";
+        resultsContainer.appendChild(heading);
+
+        const ul = document.createElement("ul");
+        previousScores.forEach((result, index) => {
+            const li = document.createElement("li");
+            li.textContent = `Ime: ${result.korisnik} - Score: ${result.score-1} - Vreme: ${(10 - result.time/1000).toFixed(2)}`;
+            ul.appendChild(li);
+        });
+
+        resultsContainer.appendChild(ul);
+    }
+}
+</script>
+
+</body>
+</html>

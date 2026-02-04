@@ -1,0 +1,52 @@
+body {
+    margin: 0px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #18191A;
+    color:#e4e6eb;
+    min-width: 960px;
+    
+}
+
+/*body::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;  
+  scrollbar-width: none;  
+}
+*/ /* mozee da se stavi da se nebi video scroll bar na pocetnoj stanici, ali onde se ne vidi da je nav bar sticky (tj fixed)*/
+
+.topnav {
+  overflow: hidden;
+  background-color: #242526;
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  box-shadow: 0 1vh 1.6vh #ff0000; /*, 0 6px 20px #e4e6eb*/
+  height: 10vh;
+}
+
+.topnav a {
+  float: right;
+  display: block;
+  color: #e4e6eb;
+  text-align: center;
+  padding: 3.2vh 3vh;
+  text-decoration: none;
+  font-size: 3vh;
+}
+
+.topnav a:hover {
+  background-color: #3a3b3c;
+  color: #e4e6eb;
+}
+.topnav img {
+  transform: scale(2.7);
+}
+.trnt{
+    background-color: #2d3033;
+}
+#card{
+  background-color: #242526;
+}

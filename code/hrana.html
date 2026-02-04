@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="boje.css">
+    <style>
+    body{
+        margin-top: 13.5vh;
+    }
+    #card{
+        margin-left: 15vh;
+        width: 60%;
+        padding: 3vh;
+        padding-left: 5vh;
+        background-image: url('../rostilj.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="topnav" style="overflow: hidden;">
+            <a href="index.html"  style="width: 2.7vw;"><img src="../home.png" alt="pocetna" style="height: 2.2vh;"></a>
+            <a href="igra.html" >Igra</a>
+            <a href="galerija.html">Galerija</a>
+            <a href="hrana.html" class ="trnt">Hrana</a>
+        </nav>
+    </header>
+    
+        
+        
+<div id="card">
+    <div style="display: inline-block;background-color: rgba(36,37,38,0.9);padding: 40px;padding-top: 5px;padding-bottom: 15px;">
+    <h2>Porucite rostilj</h2>
+            <form action="/submit-order" onsubmit="validirajformu(event)">
+                <label for="ime" >Ime:</label><br>
+                <input type="text" id="ime" name="ime" required><br>
+                <label for="prezime">Prezime:</label><br>
+                <input type="text" id="prezime" name="prezime" required><br>
+                <label for="adresa">Adresa:</label><br>
+                <input type="text" id="adresa" name="adresa"><br>
+                <label for="tel">Broj telefona:</label><br>
+                <input type="tel" id="tel" name="tel"><br>
+                <label for="vrsta">Meso:</label><br>
+                <select id="vrsta" name="vrsta" onchange="azuriraj()" required>
+                    <option value="" style="color: #b0b3b8;" selected disabled>Izaberite vrstu mesa</option>
+                    <option value="pljeskavica">Pljeskavica</option>
+                    <option value="gurmanska">Gurmanska pljeskavica</option>
+                    <option value="kobasice">Kobasice</option>
+                    <option value="belo-meso">Belo meso</option>
+                    <option value="cevapi">Cevapi</option>
+                    <option value="vrat">Vrat</option>
+                </select><br><br>
+
+                <div id="velicina" style="display: none;">
+                    <label for="velicina">Veličina:</label><br>
+                    <input type="radio" id="mala" name="velicina" value="mala">
+                    <label for="mala">Mala</label><br>
+                    <input type="radio" id="srednja" name="velicina" value="srednja">
+                    <label for="srednja">Srednja</label><br>
+                    <input type="radio" id="velika" name="velicina" value="velika">
+                    <label for="velika">Velika</label><br>
+                </div>
+                <div id ="kolicina" style="display: none;">
+                    <label for="kolicina">Kolicina: </label><br>
+                    <input type="number" name="kolicina" min=1 max = 15 ><br>
+                </div>
+               
+                <br>
+                <label for="hleb">Hleb:</label><br>
+                <select id="hleb" name="nleb" required>
+                    <option value="" style="color: #b0b3b8;" selected disabled>Izaberite vrstu hleba</option>
+                    <option value="zemicka">Zemicka</option>
+                    <option value="somun">Somun</option>
+                    <option value="lepinja">Lepinja</option>
+                </select><br><br>
+
+                <label for="prilog">Dodatni prilozi:</label><br>
+                <input type="checkbox" id="kupus" name="prilog" value="kupus">
+                <label for="kupus">Kupus</label><br>
+                <input type="checkbox" id="pavlaka" name="prilog" value="pavlaka">
+                <label for="pavlaka">Pavlaka</label><br>
+                <input type="checkbox" id="paradajz" name="prilog" value="paradajz">
+                <label for="paradajz">Paradajz</label><br>
+                <input type="checkbox" id="kecap" name="prilog" value="kecap">
+                <label for="kecap">Kečap</label><br>
+                <input type="checkbox" id="majonez" name="prilog" value="majonez">
+                <label for="majonez">Majonez</label><br>
+                <input type="checkbox" id="tucana" name="prilog" value="tucana">
+                <label for="tucana">Tucana ljuta</label><br>
+                <input type="checkbox" id="krastavac" name="prilog" value="krastavac">
+                <label for="krastavac">Krastavac</label><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br>
+                <input type="submit" value="Naruči" >
+            </form>
+    </div>
+    <!-- <div style="display: inline-block;position: relative;top: -100px;left: 50px;">
+        <img src="../rostilj.jpg" alt="rostilj">
+    </div> -->
+    <!-- <div style="display: inline-block;position: relative;top: -50px;left: 150px;">
+        <img src="../vvros.jpg" alt="rostilj" style="height: 500px;">
+    </div> -->
+</div>
+    <script>
+    // document.getElementById('order-form').addEventListener('submit', function(event) {
+    //     event.preventDefault();
+
+    //     var name = document.getElementById('ime').value;
+    //     var email = document.getElementById('email').value;
+    //     var food = document.getElementById('vrsta').value;
+
+    //     if (name === '' || email === '' || food === '') {
+    //         document.getElementById('message').textContent = 'Molimo popunite sva polja.';
+    //     } else {
+    //         document.getElementById('message').textContent = 'Vaša narudžbina je poslata!';
+    //     }
+    // });
+
+    function azuriraj() {
+    var vrsta = document.getElementById('vrsta').value;
+    if (vrsta == 'pljeskavica' || vrsta == 'gurmanska') {
+        document.getElementById('velicina').style.display = 'block';
+    } else {
+        document.getElementById('velicina').style.display = 'none';
+    }
+    if (vrsta == 'cevapi') {
+        document.getElementById('kolicina').style.display = 'block';
+    } else {
+        document.getElementById('kolicina').style.display = 'none';
+    }
+
+    }
+    function validirajformu(event) {
+        var ime = document.getElementById('ime').value;
+        var prezime = document.getElementById('prezime').value;
+        var tel = document.getElementById('tel').value;
+        var adresa = document.getElementById('adresa').value;
+
+        var letters = /^[A-Za-z]+$/;
+        var numbers = /^[0-9]+$/;
+
+        if (!ime.match(letters)) {
+            alert('Molimo Vas da unesete samo slova za ime.');
+            event.preventDefault();
+            return false;
+        }
+
+        if (!prezime.match(letters)) {
+            alert('Molimo Vas da unesete samo slova za prezime.');
+            event.preventDefault();
+            return false;
+        }
+
+        if (!tel.match(numbers)) {
+            alert('Molimo Vas da unesete samo brojeve za broj telefona.');
+            event.preventDefault();
+            return false;
+        }
+        if(adresa.length%10+1<2){
+        alert('Zdravo ' + ime + ', vaša narudžbina je poslata!\nBice dostavljena na adresu: ' + adresa + ' za ' + adresa.length%10+1 + ' minut');
+        }
+        else{
+            alert('Zdravo ' + ime + ', vaša narudžbina je poslata!\nBice dostavljena na adresu: ' + adresa + ' za ' + adresa.length%10+1 + ' minuta');
+        }
+    }
+    var images = [ 'rr.jpg','rostilj.jpg'];
+    var index = 0;
+
+    function changeBackground() {
+        document.getElementById('card').style.backgroundImage = 'url(../' + images[index] + ')';
+        index = (index + 1) % images.length;
+    }
+
+    setInterval(changeBackground, 10000); // Promeni sliku svakih 5 sekundi
+    </script>
+</body>
+</html>

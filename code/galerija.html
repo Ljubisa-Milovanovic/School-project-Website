@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="boje.css">
+    <style>
+
+    #selected-img-container {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+    }
+
+    #selected-img-container.visible {
+        display: flex;
+    }
+    #selected-img{
+        max-width: 90%;
+        max-height: 90%;
+    }
+    #gallery{
+        display: flex;
+        position: absolute;
+        left: 50%;
+        top:55%;
+        gap:3vmin;
+        transform: translate(0%,-50%);
+    }
+    #gallery > .gallery-img{
+        width: 33vmin;
+        height: 50vmin;
+        object-fit: cover;
+        object-position:100% center;
+    }
+    
+    .gallery-img {
+        transition: transform 0.7s ease;
+    }
+    body {
+        height: 100vh;
+        width: 100vw;
+        overflow-x: hidden;
+        margin: 0rem;
+        overflow: hidden;
+    }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="topnav" style="overflow: hidden;">
+            <a href="index.html"  style="width: 2.7vw;"><img src="../home.png" alt="pocetna" style="height: 2.2vh;"></a>
+            <a href="igra.html" >Igra</a>
+            <a href="galerija.html" class ="trnt">Galerija</a>
+            <a href="hrana.html" >Hrana</a>
+        </nav>
+    </header>
+    <div id="gallery"  data-mouse-down-at="0" data-prev-percentage="0">    
+        <img class="gallery-img" src="../svestenik.jpg" alt="svestenik"  draggable="false">
+        <img class="gallery-img" src="../gradac.jpg" alt="crkva"  draggable="false">
+        <img class="gallery-img" src="../pobednik.jpg" alt="pob" draggable="false">
+        <img class="gallery-img" src="../krstt.jpg" alt="krst11"  draggable="false">
+        
+        <img class="gallery-img" src="../kapela.jpg" alt="krst1"  draggable="false">
+        <img class="gallery-img" src="../hram.jpg" alt="sava" draggable="false">    
+        <img class="gallery-img" src="../ravnica.jpg" alt="svetagora"  draggable="false">
+        <img class="gallery-img" src="../brdo.jpg" alt="moskva"  draggable="false">
+        
+    </div>
+    <div id="selected-img-container">
+        <img id="selected-img" src="" alt="">
+    </div>
+
+    <script>
+var images = document.querySelectorAll('.gallery-img');
+var selectedImgContainer = document.getElementById('selected-img-container');
+var selectedImg = document.getElementById('selected-img');
+
+var selectedImgIndex = -1;
+
+images.forEach(function(img, index) {
+    img.addEventListener('click', function(event) {
+        if (selectedImgIndex !== -1 && selectedImgIndex !== index) {
+            // Ako je već neka slika odabrana, prvo je vratite na originalno stanje
+            images[selectedImgIndex].style.transform = "scale(1)";
+            images[selectedImgIndex].style.margin = "0 10px"; // Vratite razmak na originalnu vrednost
+            images[selectedImgIndex].style.width = "33vmin"; // Vratite širinu na originalnu vrednost
+            images[selectedImgIndex].style.height = "50vmin"; // Vratite visinu na originalnu vrednost
+        }
+
+        // NOVO: Suzava druge slike i smanjuje razmak između njih
+        images.forEach(function(otherImg, otherIndex) {
+            if (otherIndex !== index) {
+                otherImg.style.width = "10vmin"; // Suzava druge slike
+                otherImg.style.margin = "0 5px"; // Smanjuje razmak između njih
+            }
+        });
+
+        event.stopPropagation();
+        selectedImg.src = img.src;
+        selectedImgContainer.style.display = 'none'; // Sakrijte selectedImgContainer
+        img.style.transform = "scale(1.5)";
+        img.style.margin = "0 200px"; // Povećajte razmak za kliknutu sliku
+        img.style.objectPosition = "center center"; // Centrirajte sliku
+        img.style.width = "100vmin"; // Promenite širinu
+        img.style.height = "50vmin"; // Promenite visinu
+        selectedImgIndex = index;
+    });
+});
+
+document.body.addEventListener('click', function() {
+    if (selectedImgIndex !== -1) {
+        images[selectedImgIndex].style.transform = "scale(1)";
+        images[selectedImgIndex].style.margin = "0 10px"; // Vratite razmak na originalnu vrednost
+        images[selectedImgIndex].style.objectPosition = "100% center"; // Vratite sliku na originalnu poziciju
+        images[selectedImgIndex].style.width = "33vmin"; // Vratite širinu na originalnu vrednost
+        images[selectedImgIndex].style.height = "50vmin"; // Vratite visinu na originalnu vrednost
+        selectedImgIndex = -1;
+        images.forEach(function(img) {
+            img.style.width = "33vmin"; // Vraća širinu
+            img.style.margin = "0 10px"; // Vraća razmak
+        });
+    }
+});
+
+
+
+
+
+        //odavde
+        const track = document.getElementById("gallery");
+
+        const handleOnDown = e => track.dataset.mouseDownAt = e.clientX;
+
+        const handleOnUp = () => {
+        track.dataset.mouseDownAt = "0";  
+        track.dataset.prevPercentage = track.dataset.percentage;
+        }
+
+        const handleOnMove = e => {
+        if(track.dataset.mouseDownAt === "0") return;
+        
+        const mouseDelta = parseFloat(track.dataset.mouseDownAt) - e.clientX,
+                maxDelta = window.innerWidth / 2;
+        
+        const percentage = (mouseDelta / maxDelta) * -100,
+                nextPercentageUnconstrained = parseFloat(track.dataset.prevPercentage) + percentage,
+                nextPercentage = Math.max(Math.min(nextPercentageUnconstrained, 0), -100);
+        
+        track.dataset.percentage = nextPercentage;
+        
+        track.animate({
+            transform: `translate(${nextPercentage}%, -50%)`
+        }, { duration: 1200, fill: "forwards" });
+        
+        for(const image of track.getElementsByClassName("gallery-img")) {
+            image.animate({
+            objectPosition: `${100 + nextPercentage}% center`
+            }, { duration: 1200, fill: "forwards" });
+        }
+        }
+        window.onmousedown = e => handleOnDown(e);
+
+        window.ontouchstart = e => handleOnDown(e.touches[0]);
+
+        window.onmouseup = e => handleOnUp(e);
+
+        window.ontouchend = e => handleOnUp(e.touches[0]);
+
+        window.onmousemove = e => handleOnMove(e);
+
+        window.ontouchmove = e => handleOnMove(e.touches[0]);
+    </script>
+</body>
+</html>
